@@ -35,7 +35,7 @@
       if (!document.getElementById('about')) return;
 
       /* ── Hero (load only) ──────────────────────────────────────── */
-      /* The photo opens like a drawing being unrolled, then the plan lands on it. */
+      /* The photo opens like a drawing being unrolled. */
       if (document.querySelector('.hero-v2')) {
         gsap.timeline({ defaults: { ease: 'expo.out' } })
           .from('.hero-v2__frame', { clipPath: 'inset(0 0 100% 0)', duration: 1.3 }, 0)
@@ -44,7 +44,6 @@
           .from('.hero-subtext', { y: 16, duration: 0.9 }, 0.2)
           .from('.hero-cta', { y: 12, duration: 0.8, stagger: 0.06 }, 0.28)
           .from('.hero-trust-item', { y: 10, duration: 0.7, stagger: 0.05 }, 0.36)
-          .from('.hero-v2__plan', { y: 32, autoAlpha: 0, duration: 1 }, 0.75)
           .from('.hero-v2__caption', { autoAlpha: 0, duration: 0.6 }, 1);
 
         if (desktop) {
