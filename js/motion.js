@@ -35,20 +35,24 @@
       if (!document.getElementById('about')) return;
 
       /* ── Hero (load only) ──────────────────────────────────────── */
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('.hero-section__blueprint', { scale: 1.02, duration: 1 })
-        .from('.hero-accent', { scaleX: 0, transformOrigin: 'left center', duration: 0.45 }, '-=0.55')
-        .from('.hero-eyebrow', { y: 12, duration: 0.5 }, '-=0.3')
-        .from('.hero-heading', { y: 20, duration: 0.65 }, '-=0.35')
-        .from('.hero-subtext', { y: 16, duration: 0.5 }, '-=0.45')
-        .from('.hero-cta', { y: 12, duration: 0.45, stagger: 0.08 }, '-=0.4')
-        .from('.hero-trust-item', { y: 10, duration: 0.4, stagger: 0.06 }, '-=0.3');
+      /* The photo opens like a drawing being unrolled, then the plan lands on it. */
+      if (document.querySelector('.hero-v2')) {
+        gsap.timeline({ defaults: { ease: 'expo.out' } })
+          .from('.hero-v2__frame', { clipPath: 'inset(0 0 100% 0)', duration: 1.3 }, 0)
+          .from('.hero-v2__frame img', { scale: 1.12, duration: 1.8 }, 0)
+          .from('.hero-heading', { y: 24, duration: 1 }, 0.1)
+          .from('.hero-subtext', { y: 16, duration: 0.9 }, 0.2)
+          .from('.hero-cta', { y: 12, duration: 0.8, stagger: 0.06 }, 0.28)
+          .from('.hero-trust-item', { y: 10, duration: 0.7, stagger: 0.05 }, 0.36)
+          .from('.hero-v2__plan', { y: 32, autoAlpha: 0, duration: 1 }, 0.75)
+          .from('.hero-v2__caption', { autoAlpha: 0, duration: 0.6 }, 1);
 
-      if (desktop) {
-        gsap.to('.hero-section__blueprint img', {
-          yPercent: 4, ease: 'none',
-          scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.5 },
-        });
+        if (desktop) {
+          gsap.to('.hero-v2__frame img', {
+            yPercent: 5, ease: 'none',
+            scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.5 },
+          });
+        }
       }
 
       /* ── Scroll reveals: transform only — content stays visible ── */
