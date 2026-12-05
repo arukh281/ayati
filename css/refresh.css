@@ -903,3 +903,9 @@ button.bg-primary:hover { background-color: var(--gold-ink); }
 .article-breadcrumb a,
 .article-hero .blog-card__tag,
 #insights .section-head > a { color: var(--gold-ink) !important; }
+
+/* ── Navigation stays put ─────────────────────────────────────── */
+
+/* The header no longer slides away on scroll, so the star shortcut and its overlay are retired. */
+.nav-star-btn,
+.nav-overlay { display: none !important; }

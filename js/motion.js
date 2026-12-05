@@ -112,54 +112,5 @@
     }
   );
 
-  /* ── Scrolled-nav: slide header away, reveal fixed star (desktop only) ─ */
-  (function initScrolledNav() {
-    if (!window.matchMedia('(min-width: 1024px)').matches) return;
-
-    const btn    = document.getElementById('nav-star-btn');
-    const header = document.querySelector('header');
-    const logo   = header?.querySelector('.brand-logo');
-
-    if (!btn || !header) return;
-
-    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hideY = () => -(header.offsetHeight);
-
-    gsap.set([header, logo], { opacity: 1, visibility: 'visible' });
-
-    const navTl = gsap.timeline({ paused: true })
-      .to(header, {
-        y: hideY,
-        opacity: 1,
-        duration: rm ? 0 : 0.32,
-        ease: 'power2.in',
-      }, 0)
-      .fromTo(btn,
-        { autoAlpha: 0, scale: 0.65 },
-        {
-          autoAlpha: 1,
-          scale: 1,
-          duration: rm ? 0 : 0.28,
-          ease: 'power3.out',
-          onStart() { btn.style.pointerEvents = 'auto'; },
-        },
-        rm ? 0 : 0.18
-      );
-
-    navTl.eventCallback('onReverseComplete', () => {
-      gsap.set(header, { clearProps: 'transform' });
-      btn.style.pointerEvents = 'none';
-      if (window.__closeNavOverlay) window.__closeNavOverlay(true);
-    });
-
-    ScrollTrigger.create({
-      trigger: document.documentElement,
-      start:   'top -80px',
-      end:     99999,
-      onEnter:     () => navTl.play(),
-      onLeaveBack: () => navTl.reverse(),
-    });
-
-    window.__navTl = navTl;
-  }());
+  /* The header stays visible while scrolling (sticky in CSS); no slide-away. */
 })();
