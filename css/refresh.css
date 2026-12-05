@@ -909,3 +909,194 @@ button.bg-primary:hover { background-color: var(--gold-ink); }
 /* The header no longer slides away on scroll, so the star shortcut and its overlay are retired. */
 .nav-star-btn,
 .nav-overlay { display: none !important; }
+
+/* ==========================================================================
+   Brand identity layer
+   The logo is a high-contrast serif wordmark with a gold star over the "i".
+   Headings take the serif; the star becomes the site's recurring mark.
+   ========================================================================== */
+
+:root {
+  --display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --star: url("../images/brand/star.svg");
+  --gold-light: #f0c96a;
+}
+
+/* ── Serif headings ───────────────────────────────────────────── */
+
+.font-display-xl,
+.font-headline-lg,
+.font-headline-md,
+.font-display,
+h1, h2, h3,
+.nearby-stop__time,
+.lead-modal__title,
+.project-views-modal__title,
+.floor-plan-modal__title,
+.blog-preview-card__title,
+.blog-card__title,
+.related-card__title,
+.article-body h2,
+.article-body h3,
+.article-hero h1,
+.blog-cta-heading,
+.blog-index__hero-title,
+#faq summary { font-family: var(--display); }
+
+.dev-compare__table thead th,
+.article-table thead th { font-family: var(--body); }
+
+.hero-v2 .hero-heading { font-weight: 500; letter-spacing: -0.02em; line-height: 1.02; }
+
+.hero-v2 .hero-heading em { font-style: italic; font-weight: 400; color: var(--gold-ink); }
+
+.section-head__title,
+#about-heading,
+#why-heading,
+#faq-heading,
+#schedule-heading,
+#finance-heading,
+.article-hero h1,
+.blog-index__hero-title { font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; }
+
+#about .about-section__hero-title { font-weight: 500; letter-spacing: -0.015em; }
+
+#properties .project-card h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+
+#properties .dev-compare h3,
+#why-us .why-item__title,
+.blog-preview-card__title,
+.blog-card__title,
+.related-card__title,
+.article-body h2 { font-weight: 600; letter-spacing: -0.01em; }
+
+#faq summary { font-weight: 500; letter-spacing: -0.005em; }
+
+#properties .nearby-stop__time { font-weight: 600; letter-spacing: 0; }
+
+/* ── The star, set where the logo sets it: top-right of the word ── */
+
+.hero-v2 .hero-heading::after,
+.section-head__title::after,
+#about-heading::after,
+#why-heading::after,
+#schedule-heading::after,
+.article-hero h1::after,
+.blog-index__hero-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.07em;
+  vertical-align: 0.6em;
+  background-color: var(--gold);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+
+#schedule-heading::after { background-color: var(--gold-light); }
+
+/* ── Buttons carry the star; it turns on hover ────────────────── */
+
+.btn-solid::before,
+#header-cta a::before {
+  content: "";
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  background-color: currentColor;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.btn-solid:hover::before,
+#header-cta a:hover::before { transform: rotate(90deg); }
+
+/* ── Why Ayati: a full-width olive band with star bullets ─────── */
+
+#why-us.about-section__commitments {
+  width: auto;
+  margin-inline: calc(50% - 50vw);
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+  background: var(--ink);
+  color: #f3efe6;
+}
+
+#why-us .about-section__backdrop { display: none; }
+
+#why-us #why-heading { color: #faf8f4; }
+
+#why-us .about-section__commitments-header p { color: rgba(243, 239, 230, 0.74); }
+
+#why-us .why-grid__items { border-top-color: rgba(243, 239, 230, 0.2); }
+
+#why-us .why-item { border-bottom-color: rgba(243, 239, 230, 0.2); }
+
+#why-us .why-item__title { color: #faf8f4; }
+
+#why-us .why-item__title::before {
+  content: "";
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.55em;
+  vertical-align: 0.02em;
+  background-color: var(--gold);
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+
+#why-us .why-item__text { color: rgba(243, 239, 230, 0.8); }
+
+/* ── FAQ: the toggle is the star; open turns the disc olive ───── */
+
+#faq summary::after {
+  background: url("../images/brand/star-gold.svg") center / 15px no-repeat;
+  transition: transform 0.6s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+#faq details[open] summary::after {
+  transform: rotate(90deg);
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* ── Site visit: a large star watermark in the gold field ─────── */
+
+#schedule { position: relative; overflow: hidden; isolation: isolate; }
+
+#schedule::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: clamp(-260px, -14vw, -90px);
+  left: clamp(-240px, -12vw, -80px);
+  width: clamp(380px, 46vw, 760px);
+  aspect-ratio: 1;
+  background-color: var(--gold-light);
+  opacity: 0.13;
+  transform: rotate(8deg);
+  pointer-events: none;
+  -webkit-mask: var(--star) center / contain no-repeat;
+  mask: var(--star) center / contain no-repeat;
+}
+
+/* ── Footer: the logo at a size you notice ────────────────────── */
+
+footer#contact .brand-logo img {
+  width: clamp(170px, 18vw, 250px);
+  max-width: none;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-solid::before,
+  #header-cta a::before { transition: none; }
+
+  .btn-solid:hover::before,
+  #header-cta a:hover::before { transform: none; }
+}
+
+.hero-v2 .hero-heading::after { vertical-align: 0.42em; }
