@@ -1,0 +1,102 @@
+/* Project pages (projects/*). Small additions on top of site.css + blog.css.
+   Loaded before refresh.css. Uses the existing colour and font tokens. */
+
+.project-page .article-hero { padding-bottom: clamp(2rem, 4vw, 3rem); }
+
+.project-page .article-hero__intro {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  color: #3a3228;
+}
+
+.project-page .article-hero__intro p + p { margin-top: 0.75rem; }
+
+.project-facts { margin: 0; display: grid; }
+
+.project-facts__row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e4e0d8;
+}
+
+.project-facts__row:first-child { border-top: 1px solid #e4e0d8; }
+
+.project-facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6a5c;
+  padding-top: 0.15rem;
+}
+
+.project-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: #2d2e1e; }
+
+.project-subhead {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #2d2e1e;
+}
+
+.project-part + .project-part { margin-top: clamp(4rem, 8vw, 7rem); }
+
+/* Same look as the homepage compare block, with an h2 instead of an h3 */
+#properties .dev-compare h2 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.project-buying { max-width: 46rem; }
+.project-buying ul { margin-bottom: 1rem; }
+.project-buying a, .project-facts a { color: #7a5509; text-decoration: underline; }
+
+.project-more { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .project-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .project-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.project-more-wrap h2 { margin-bottom: 1rem; }
+.project-more-wrap + .project-more-wrap { margin-top: 2.5rem; }
+
+.project-cta { background: #2d2e1e; color: #fff; text-align: center; }
+.project-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+
+.project-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #2d2e1e;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.project-cta__btn:hover { background: #f5f3ef; }
+
+.project-cta .btn-whatsapp { min-height: 48px; border: 1px solid rgba(255, 255, 255, 0.5); }
+
+@media (max-width: 480px) {
+  .project-cta__actions > * { width: 100%; }
+  .project-facts__row { grid-template-columns: minmax(5.5rem, 6.5rem) minmax(0, 1fr); }
+}
+
+#properties .project-card .project-subhead {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 0.5rem;
+}
+
+/* blog.css hides every related card after the first on phones; project pages list the other projects, so show them all. */
+.related-card:nth-child(n + 2) { display: block; }
